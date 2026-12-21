@@ -18,4 +18,4 @@ RUN set -e; \
     fi
 
 EXPOSE 8000
-CMD ["sh", "-c", "uvicorn os_tms.main:app --host 0.0.0.0 --port 8000 --root-path ${ROOT_PATH:-}"]
+CMD ["sh", "-c", "uvicorn os_tms.main:app --host 0.0.0.0 --port 8000 --root-path \"${ROOT_PATH:-}\""]
