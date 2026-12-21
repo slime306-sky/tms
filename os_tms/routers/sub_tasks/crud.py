@@ -13,6 +13,7 @@ from os_tms.core.identity import (
     get_auth_identity,
     get_auth_identity_by_username,
     get_user_ids_with_permission,
+    has_oms_work_record_for_task,
     serialize_user_reference,
 )
 from os_tms.core.notifications import notify_subtask_assigned, notify_subtask_completed
@@ -393,6 +394,13 @@ async def complete_sub_task(
             status_code=400,
             code="SUBTASK_ALREADY_COMPLETE",
             message="Sub task is already completed",
+        )
+
+    if has_oms_work_record_for_task(sub_task.task_id) is False:
+        raise api_error(
+            status_code=422,
+            code="NO_WORK_RECORD_FOUND",
+            message="At least one work record is required for this task before completing a sub-task",
         )
 
     sub_task.status = SubTaskStatus.complete.value

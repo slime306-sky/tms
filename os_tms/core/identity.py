@@ -125,3 +125,36 @@ def serialize_category_reference(category_id: int | None) -> dict | None:
     if category_id is None:
         return None
     return {"id": category_id, "name": None}
+
+
+def has_oms_work_record_for_task(task_id: int | None) -> bool | None:
+    """Check OMS work_records for at least one record linked to `task_id`.
+
+    Returns True/False when OMS_DATABASE_URL is configured, or None if not configured.
+    """
+    import os
+    from sqlalchemy import create_engine, text
+
+    if task_id is None:
+        return False
+    oms_url = (os.getenv("OMS_DATABASE_URL") or "").strip()
+    if not oms_url:
+        return None
+    if oms_url.startswith("postgres://"):
+        oms_url = oms_url.replace("postgres://", "postgresql://", 1)
+    elif oms_url.startswith("postgresql+asyncpg://"):
+        oms_url = oms_url.replace("postgresql+asyncpg://", "postgresql://", 1)
+    try:
+        engine = create_engine(oms_url, pool_pre_ping=True)
+        try:
+            with engine.connect() as conn:
+                row = conn.execute(
+                    text("SELECT 1 FROM work_records WHERE tms_task_id = :task_id LIMIT 1"),
+                    {"task_id": task_id},
+                ).first()
+                return row is not None
+        finally:
+            engine.dispose()
+    except Exception:
+        logger.exception("Failed to check OMS work_records for task_id=%s", task_id)
+        return None
