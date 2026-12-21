@@ -1,1 +1,3 @@
-from app.main import app
+from os_tms.main import app
+
+__all__ = ["app"]
