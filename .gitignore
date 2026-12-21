@@ -34,3 +34,15 @@ Thumbs.db
 
 # Generated graphify cache
 graphify-out/
+
+venv/
+env/
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated graphify cache
+graphify-out/
