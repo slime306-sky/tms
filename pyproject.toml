@@ -16,7 +16,7 @@ dependencies = [
     "python-multipart>=0.0.9,<1.0",
     "sqlalchemy>=2.0,<3.0",
     "psycopg[binary]",
-    "Kathayati @ git+https://github.com/slime306-sky/Kathayati.git@v0.1.0",
+    "Kathayati @ git+https://github.com/slime306-sky/Kathayati.git@49217aa23c3f020ffc183967e2483885f8c78f1c",
 ]
 
 [project.optional-dependencies]
