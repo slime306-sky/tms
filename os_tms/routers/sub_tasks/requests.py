@@ -30,7 +30,6 @@ from os_tms.core.timeline import (
     ensure_task_not_blocked,
     is_sub_task_overdue,
 )
-from os_tms.models.activity import Activity
 from os_tms.models.sub_task import SubTask, SubTaskPriority, SubTaskStatus
 from os_tms.models.sub_task_update_request import (
     SubTaskUpdateRequest,

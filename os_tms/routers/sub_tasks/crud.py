@@ -30,7 +30,6 @@ from os_tms.core.timeline import (
     ensure_task_not_blocked,
     is_sub_task_overdue,
 )
-from os_tms.models.activity import Activity
 from os_tms.models.sub_task import SubTask, SubTaskPriority, SubTaskStatus
 from os_tms.models.sub_task_update_request import (
     SubTaskUpdateRequest,
@@ -394,14 +393,6 @@ async def complete_sub_task(
             status_code=400,
             code="SUBTASK_ALREADY_COMPLETE",
             message="Sub task is already completed",
-        )
-
-    activities = db.query(Activity).filter(Activity.sub_task_id==sub_task_id).first()
-    if not activities:
-        raise api_error(
-            status_code=422,
-            code="NO_ACTIVITY_FOUND",
-            message="there should be atleast one activity",
         )
 
     sub_task.status = SubTaskStatus.complete.value

@@ -17,13 +17,6 @@ add_permission("tms.subtask.update", "Update or complete TMS sub-tasks")
 add_permission("tms.subtask.delete", "Delete TMS sub-tasks")
 add_permission("tms.subtask.approve", "Approve or reject TMS sub-task creation and update requests")
 
-add_permission("tms.activity.create", "Log TMS activities on sub-tasks")
-add_permission("tms.activity.list", "List own TMS activities")
-add_permission("tms.activity.list.all", "List all TMS activities")
-add_permission("tms.activity.read", "Read TMS activity details")
-add_permission("tms.activity.update", "Update TMS activities")
-add_permission("tms.activity.delete", "Delete TMS activities")
-
 add_permission("tms.dashboard.read", "View TMS dashboard")
 add_permission("tms.audit_log.list", "View own TMS audit logs")
 add_permission("tms.audit_log.list.all", "View all TMS audit logs")

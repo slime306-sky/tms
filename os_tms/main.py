@@ -18,7 +18,6 @@ from os_tms.core.errors import (
     validation_exception_handler,
 )
 from os_tms.models import (  # noqa: F401 - register models with metadata
-    Activity,
     AuditLog,
     SubTask,
     SubTaskUpdateRequest,
@@ -27,7 +26,7 @@ from os_tms.models import (  # noqa: F401 - register models with metadata
     TaskCreationRequest,
     TaskUpdateRequest,
 )
-from os_tms.routers import activities, audit_logs, dashboard, sub_tasks, tasks
+from os_tms.routers import audit_logs, dashboard, sub_tasks, tasks
 
 
 def _ensure_subtask_weightage_check() -> None:
@@ -112,7 +111,6 @@ def create_app() -> FastAPI:
 
     application.include_router(tasks.router, prefix="/tms")
     application.include_router(sub_tasks.router, prefix="/tms")
-    application.include_router(activities.router, prefix="/tms")
     application.include_router(audit_logs.router, prefix="/tms")
     application.include_router(dashboard.router, prefix="/tms")
 
